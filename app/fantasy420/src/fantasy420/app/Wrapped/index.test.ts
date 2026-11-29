@@ -8,6 +8,7 @@ vi.mock("./tabs/AllYears", () => ({
     createElement("div", { "data-testid": "report-years" }, Object.keys(seasons).join(",")),
 }));
 vi.mock("./tabs/PlayerStats", () => ({ default: () => createElement("div", null, "Player history") }));
+vi.mock("./tabs/SinglePlay", () => ({ default: () => createElement("div", null, "SinglePlay direct view") }));
 vi.mock("./tabs/ManagerPlot", () => ({ default: () => null }));
 
 afterEach(() => {
@@ -60,4 +61,14 @@ test("registers Waiver Impact with a friendly label and season-only explanation"
   render(createElement(Wrapped));
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Waiver Impact");
   expect(screen.getByText(/Waiver estimates follow ownership/)).toBeInTheDocument();
+});
+
+
+test("SinglePlay routes directly in all-years scope and appears under Beta", () => {
+  window.history.replaceState(null, "", "/?year=all#SinglePlay");
+  render(createElement(Wrapped));
+  expect(screen.getByText("SinglePlay direct view")).toBeInTheDocument();
+  expect(screen.queryByTestId("report-years")).not.toBeInTheDocument();
+  expect(screen.getByLabelText("Year:")).toHaveValue("all");
+  expect(screen.getByRole("group", { name: "Beta" })).toContainElement(screen.getByRole("link", { name: "SinglePlay" }));
 });

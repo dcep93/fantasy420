@@ -10,9 +10,10 @@ export { lookupTeamAbbreviation } from "./nflTeamAbbreviations";
 const GAME_MINUTES = 180;
 
 export type SeasonGame = {
+  gameId?: string | number;
   timestamp: number;
   week: number;
-  teams: { name: string; boxScore?: { players: { name: string }[] }[] }[];
+  teams: { name: string; boxScore?: { category?: string; players: { name: string }[] }[] }[];
   drives: { team?: string; plays: { clock: string; text: string; type?: string }[] }[];
 };
 export type SeasonData = { year: number; games: SeasonGame[] };

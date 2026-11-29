@@ -39,6 +39,7 @@ import ReachesAndSteals from "./tabs/ReachesAndSteals";
 import SecondLost from "./tabs/SecondLost";
 import Simps from "./tabs/Simps";
 import Scoreboard from "../Scoreboard/LiveScoreboard";
+import SinglePlay from "./tabs/SinglePlay";
 import SpiciestMatchups from "./tabs/SpiciestMatchups";
 import SqueezesAndStomps from "./tabs/SqueezesAndStomps";
 import Stacks from "./tabs/Stacks";
@@ -126,7 +127,7 @@ export default function Wrapped() {
             </div> : yearKey === ALL_YEARS && seasonOnlyViews[toRenderKey] ? <div style={bubbleStyle}>
               <p>{seasonOnlyViews[toRenderKey]} Select a year to view {toRenderKey}.</p>
               <button onClick={() => chooseYear(currentYear)}>View {currentYear}</button>
-            </div> : yearKey === ALL_YEARS && !["PlayerStats", "PositionTrends", "SpiciestMatchups", "json"].includes(toRenderKey)
+            </div> : yearKey === ALL_YEARS && !["PlayerStats", "PositionTrends", "SpiciestMatchups", "SinglePlay", "json"].includes(toRenderKey)
               ? <AllYears tab={toRenderKey} seasons={allWrapped} /> : ["AllTimeRecords", "HeadToHead", "Simps"].includes(toRenderKey)
               ? <AllYears tab={toRenderKey} seasons={{ [yearKey]: allWrapped[yearKey] }} /> : <Tab />}
           </ErrorBoundary>
@@ -336,6 +337,7 @@ export const wrappedModules: { [key: string]: () => JSX.Element } = {
   Simps,
   PositionTrends,
   SpiciestMatchups,
+  SinglePlay,
   Scoreboard,
   NFLTeams,
   json,

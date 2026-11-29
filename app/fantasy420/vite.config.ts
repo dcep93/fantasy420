@@ -24,6 +24,8 @@ export default defineConfig({
       "src/fantasy420/app/Wrapped/tabs/ManagerPlot.test.tsx",
       "src/fantasy420/app/Wrapped/tabs/FantasyCalcManagerChart.test.tsx",
       "src/fantasy420/app/Wrapped/tabs/SpiciestMatchups.test.tsx",
+      "src/fantasy420/app/Wrapped/tabs/singlePlayData.test.ts",
+      "src/fantasy420/app/Wrapped/tabs/SinglePlay.test.tsx",
       "src/fantasy420/app/Wrapped/tabs/matchupSpiciness.test.ts",
       "src/fantasy420/app/Wrapped/tabs/matchupPlayerIdentity.test.ts",
       "src/fantasy420/app/Wrapped/tabs/MatchupLeadChart.test.tsx",
