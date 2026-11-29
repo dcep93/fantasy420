@@ -15,4 +15,3 @@ export async function fetchSeasonData(year: number): Promise<SeasonData> {
   await cache?.put(url, response.clone()).catch(() => undefined);
   return response.json();
 }
-
