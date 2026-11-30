@@ -311,6 +311,11 @@ export function aggregateReports(
         managerRows,
       ),
       report(
+        "Lowest manager weekly scores",
+        ["Year", "Week", "Manager", "Points"],
+        [...managerRows].sort((a, b) => Number(a[3]) - Number(b[3])),
+      ),
+      report(
         "Player weekly records",
         playerColumns,
         playerRows(byScore(players)),

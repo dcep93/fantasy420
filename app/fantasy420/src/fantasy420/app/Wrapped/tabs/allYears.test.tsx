@@ -159,6 +159,39 @@ test("points allowed uses weighted game counts and omits absent positional data"
   expect(row.slice(0, 5)).toEqual(["Defense", "QB", 4, 100, 25]);
 });
 
+test("lowest manager records preserve completed weekly scores and open lowest first", () => {
+  const old = season("2024", [2], [100]);
+  const current = season("2025", [-3, 0, -999], [10, -50, -999]);
+  current.latestScoringPeriod = 2;
+  current.ffTeams["9"].rosters[2].starting = [];
+  for (const team of Object.values(current.ffTeams))
+    team.rosters[0].starting = [...team.rosters[0].rostered];
+
+  const reports = aggregateReports(
+    buildHistory({ 2024: old, 2025: current }),
+    "AllTimeRecords",
+  );
+  const [high, low] = reports;
+  expect(high.title).toBe("Manager weekly records");
+  expect(high.rows.map((row) => row[3])).toEqual([100, 10, 2, 0, -3]);
+  expect(low.title).toBe("Lowest manager weekly scores");
+  expect(low.columns).toEqual(["Year", "Week", "Manager", "Points"]);
+  expect(low.rows).toEqual([
+    ["2025", 1, "Team 1 2025", -3],
+    ["2025", 2, "Team 1 2025", 0],
+    ["2024", 1, "Team 1 2024", 2],
+    ["2025", 1, "Team 9 2025", 10],
+    ["2024", 1, "Team 9 2024", 100],
+  ]);
+  expect(
+    aggregateReports(buildHistory({ 2025: current }), "AllTimeRecords")[1]
+      .rows,
+  ).toEqual(low.rows.filter((row) => row[0] === "2025"));
+
+  render(<AggregateTable report={low} />);
+  expect(screen.getAllByRole("row")[1]).toHaveTextContent("20251Team 1 2025-3");
+});
+
 test("no ownership moves are invented across seasons", () => {
   const a = season("2024", [10], [8]),
     b = season("2025", [20], [8]);
