@@ -66,3 +66,33 @@ test("works without cache access and retries failed network requests", async () 
   await expect(fetchPlayerSeason(2025, 2026)).rejects.toThrow("2025: HTTP 503");
   expect((await fetchPlayerSeason(2025, 2026)).year).toBe(2025);
 });
+
+test("rebuilds historical scores in a new cache instead of reusing incomplete kicking totals", async () => {
+  vi.resetModules();
+  const old = { year: 2025, players: [{ name: "Brandon Aubrey", total: 0.6 }] };
+  const buckets = new Map<string, Map<string, Response>>([
+    ["nflquery-player-scores-v1", new Map([["https://dcep93.github.io/nflquery/data_v6/2025.json", new Response(JSON.stringify(old))]])],
+  ]);
+  const open = vi.fn(async (name: string) => {
+    if (!buckets.has(name)) buckets.set(name, new Map());
+    const bucket = buckets.get(name)!;
+    return {
+      match: async (url: string) => bucket.get(url)?.clone(),
+      put: async (url: string, response: Response) => { bucket.set(url, response); },
+    };
+  });
+  vi.stubGlobal("caches", { open });
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ year: 2025, games: [{ week: 1, teams: [{ boxScore: [
+    { category: "kicking", labels: ["FG", "XP", "LONG"], players: [{ name: "Brandon Aubrey", stats: ["1/1", "2/2", "50"] }] },
+  ] }] }] })));
+  vi.stubGlobal("fetch", fetchMock);
+  const api = await import("./nflquery");
+  expect(await api.readCachedHistory(2026)).toEqual([]);
+  expect((await api.fetchPlayerSeason(2025, 2026)).players[0]).toMatchObject({ name: "Brandon Aubrey", position: "K", total: 7 });
+  expect(open).toHaveBeenCalledWith("nflquery-player-scores-v2");
+  expect(open).not.toHaveBeenCalledWith("nflquery-player-scores-v1");
+  vi.resetModules();
+  const nextVisit = await import("./nflquery");
+  expect((await nextVisit.fetchPlayerSeason(2025, 2026)).players[0].total).toBe(7);
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+});

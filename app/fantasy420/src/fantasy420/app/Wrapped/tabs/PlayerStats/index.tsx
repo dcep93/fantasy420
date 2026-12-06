@@ -34,6 +34,9 @@ export default function PlayerStats() {
     <div>
       <LoadStatus {...stats} />
       <p>{`All years · NFL player history ${coverage[0] ?? ""}–${coverage.at(-1) ?? ""}. Totals combine all available seasons.`}</p>
+      {matches.some((player) => player.years.some((year) => year.missingScoreWeeks?.length)) && (
+        <p>Some kicking scores lack field-goal distances. Those weeks are listed as missingScoreWeeks and excluded from totals and averages.</p>
+      )}
       <div>
         nameFilter:{" "}
         <input

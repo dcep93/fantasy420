@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
+import aubrey from "./fixtures/aubrey.json";
 
 const { chartUpdates, selectedScope } = vi.hoisted(() => ({ chartUpdates: vi.fn(), selectedScope: { year: "all" } }));
 
@@ -16,6 +17,42 @@ vi.mock("./Chart", () => ({ default: ({ scores, yDomain }: { scores: unknown; yD
 } }));
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); selectedScope.year = "all"; });
+
+test("shows Aubrey's kicking history with one shared scale across all seasons", async () => {
+  vi.resetModules();
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const year = Number(url.match(/(\d+)\.json$/)![1]);
+    return new Response(JSON.stringify(aubrey.find((season) => season.year === year) ?? { year, games: [] }));
+  }));
+  const PlayerStats = (await import("./index")).default;
+  const { container } = render(<PlayerStats />);
+  await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+  fireEvent.change(screen.getByRole("textbox", { name: "Player name" }), { target: { value: "brandon aubrey" } });
+  expect(container.textContent).toContain('"total": 551.6');
+  expect(container.textContent).toContain('"total": 184.6');
+  expect(container.textContent).toContain('"position": "K"');
+  expect(screen.getAllByTestId("scores")).toHaveLength(3);
+  for (const chart of screen.getAllByTestId("scores")) {
+    expect(chart).toHaveAttribute("data-domain", "[0,24]");
+  }
+  expect(screen.getAllByTestId("scores")[0]).toHaveTextContent('"score":14.6');
+});
+
+test("explains when old kicking records cannot supply complete scores", async () => {
+  vi.resetModules();
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const year = Number(url.match(/(\d+)\.json$/)![1]);
+    return new Response(JSON.stringify({ year, games: year === 2005 ? [{ week: 1, teams: [{ boxScore: [
+      { category: "kicking", labels: ["FG", "XP", "LONG"], players: [{ name: "Historical Kicker", stats: ["3/3", "2/2", "50"] }] },
+    ] }] }] : [] }));
+  }));
+  const PlayerStats = (await import("./index")).default;
+  const { container } = render(<PlayerStats />);
+  await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+  expect(screen.getByText(/Some kicking scores lack field-goal distances/)).toBeInTheDocument();
+  expect(container.textContent).toContain('"missingScoreWeeks": [');
+  expect(screen.getByTestId("scores")).toHaveTextContent('"score":null');
+});
 
 test("shows fetched 2026 and historical scores, refreshed totals/ranks, and retries missing seasons", async () => {
   vi.resetModules();

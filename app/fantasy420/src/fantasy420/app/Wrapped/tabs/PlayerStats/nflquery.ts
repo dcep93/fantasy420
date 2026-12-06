@@ -1,7 +1,9 @@
 import type { PlayerStatsRecord } from "./refreshSnapshot";
+import { getKickingPoints, KickingPlay, readMadeFieldGoals } from "./kicking";
 
 export const FIRST_YEAR = 2005;
-const CACHE_NAME = "nflquery-player-scores-v1";
+// V1 compact seasons omitted kicking points and must be rebuilt from raw data.
+const CACHE_NAME = "nflquery-player-scores-v2";
 const scoring: Record<string, Record<string, number>> = {
   passing: { YDS: 0.04, TD: 4, INT: -2 },
   rushing: { YDS: 0.1, TD: 6 },
@@ -13,6 +15,7 @@ export type NFLQuerySeason = {
   year: number;
   games: {
     week: number;
+    drives?: { plays: KickingPlay[] }[];
     teams: {
       boxScore: {
         category: string;
@@ -33,23 +36,31 @@ export function seasonToPlayers(data: NFLQuerySeason): PlayerSeason {
   const players = new Map<string, {
     scores: (number | null)[];
     categories: Record<string, number>;
+    missingScoreWeeks: Set<number>;
   }>();
   for (const game of games) {
+    const fieldGoals = readMadeFieldGoals(game.drives?.flatMap((drive) => drive.plays) ?? []);
     for (const team of game.teams) {
       for (const category of team.boxScore) {
         const rules = scoring[category.category];
-        if (!rules) continue;
+        if (!rules && category.category !== "kicking") continue;
         for (const player of category.players) {
           let entry = players.get(player.name);
           if (!entry) {
-            entry = { scores: Array(weeks).fill(null), categories: {} };
+            entry = { scores: Array(weeks).fill(null), categories: {}, missingScoreWeeks: new Set() };
             players.set(player.name, entry);
           }
           entry.categories[category.category] = (entry.categories[category.category] ?? 0) + 1;
-          const points = Object.entries(rules).reduce((sum, [label, multiplier]) => {
-            const value = Number.parseFloat(player.stats[category.labels.indexOf(label)]);
-            return sum + (Number.isFinite(value) ? value * multiplier : 0);
-          }, 0);
+          const points = category.category === "kicking"
+            ? getKickingPoints(player, category.labels, fieldGoals)
+            : Object.entries(rules).reduce((sum, [label, multiplier]) => {
+              const value = Number.parseFloat(player.stats[category.labels.indexOf(label)]);
+              return sum + (Number.isFinite(value) ? value * multiplier : 0);
+            }, 0);
+          if (points === null) {
+            entry.missingScoreWeeks.add(game.week);
+            continue;
+          }
           entry.scores[game.week - 1] = (entry.scores[game.week - 1] ?? 0) + points;
         }
       }
@@ -57,13 +68,16 @@ export function seasonToPlayers(data: NFLQuerySeason): PlayerSeason {
   }
   return {
     year: data.year,
-    players: Array.from(players, ([name, { scores, categories }]) => {
+    players: Array.from(players, ([name, { scores, categories, missingScoreWeeks }]) => {
       const count = Object.values(categories).reduce((a, b) => a + b, 0);
-      const position = [["passing", "QB"], ["rushing", "RB"], ["receiving", "WR"], ["fumbles", "FUMBLE"]]
+      const position = [["passing", "QB"], ["rushing", "RB"], ["receiving", "WR"], ["kicking", "K"], ["fumbles", "FUMBLE"]]
         .find(([category]) => (categories[category] ?? 0) / count >= 0.3)?.[1] ?? "X";
-      const rounded = scores.map((score) => score === null ? null : round(score));
+      const rounded = scores.map((score, index) => score === null || missingScoreWeeks.has(index + 1) ? null : round(score));
       const total = round(rounded.reduce<number>((sum, score) => sum + (score ?? 0), 0));
-      return { name, position, total, years: [{ year: data.year, total, scores: rounded }] };
+      return { name, position, total, years: [{
+        year: data.year, total, scores: rounded,
+        ...(missingScoreWeeks.size ? { missingScoreWeeks: [...missingScoreWeeks].sort((a, b) => a - b) } : {}),
+      }] };
     }),
   };
 }

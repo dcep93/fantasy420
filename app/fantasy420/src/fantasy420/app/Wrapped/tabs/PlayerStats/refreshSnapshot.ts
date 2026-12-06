@@ -2,6 +2,7 @@ export type PlayerStatsSeason = {
   year: number;
   scores: (number | null)[];
   total: number;
+  missingScoreWeeks?: number[];
 };
 
 export type PlayerStatsRecord = {

@@ -1,0 +1,2937 @@
+[
+  {
+    "year": 2023,
+    "games": [
+      {
+        "week": 1,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "38",
+                      "4/5",
+                      "10"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 21 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 3:21"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 38 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 10:55"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "5/5",
+                      "100.0",
+                      "55",
+                      "1/1",
+                      "16"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 35 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 9:10"
+              },
+              {
+                "type": "FG",
+                "text": "A.Seibert 34 yard field goal is GOOD, Center-T.Hennessy, Holder-T.Morstead.",
+                "clock": "Q2 0:04"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 21 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 7:24"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 55 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 5:19"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 26 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 12:23"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 30 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 8:18"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/3",
+                      "100.0",
+                      "49",
+                      "1/1",
+                      "10"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "M.Prater 39 yard field goal is GOOD, Center-A.Brewer, Holder-N.Cooney.",
+                "clock": "Q1 12:31"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 49 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 1:48"
+              },
+              {
+                "type": "FG",
+                "text": "M.Prater 51 yard field goal is GOOD, NULLIFIED by Penalty, Center-A.Brewer, Holder-N.Cooney. PENALTY on DAL-J.Thomas, Defensive Offside, 5 yards, enforced at DAL 32 - No Play.",
+                "clock": "Q2 2:00"
+              },
+              {
+                "type": "FG",
+                "text": "M.Prater 43 yard field goal is GOOD, Center-A.Brewer, Holder-N.Cooney.",
+                "clock": "Q2 1:28"
+              },
+              {
+                "type": "FG",
+                "text": "M.Prater 62 yard field goal is GOOD, Center-A.Brewer, Holder-N.Cooney.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 27 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 9:27"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 26 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 9:33"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/3",
+                      "100.0",
+                      "33",
+                      "3/3",
+                      "12"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 23 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 10:52"
+              },
+              {
+                "type": "FG",
+                "text": "C.Ryland 29 yard field goal is GOOD, Center-J.Cardona, Holder-B.Baringer.",
+                "clock": "Q1 6:41"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 23 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 4:03"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 7:42"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "50",
+                      "1/1",
+                      "4"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 11:53"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "39",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 32 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "C.Dicker 24 yard field goal is GOOD, Center-J.Harris, Holder-J.Scott.",
+                "clock": "Q3 1:08"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 39 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 2:19"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "58",
+                      "5/5",
+                      "11"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "L.Havrisik 33 yard field goal is GOOD, Center-A.Ward, Holder-E.Evans.",
+                "clock": "Q1 5:22"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 58 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 0:43"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 27 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 1:32"
+              },
+              {
+                "type": "FG",
+                "text": "L.Havrisik 47 yard field goal is GOOD, Center-A.Ward, Holder-E.Evans.",
+                "clock": "Q4 5:31"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "51",
+                      "2/2",
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 51 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 1:15"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 10,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "0/0",
+                      "0.0",
+                      "0",
+                      "7/7",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "R.Bullock 40 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q4 8:54"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "30",
+                      "3/4",
+                      "9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 30 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 11:01"
+              },
+              {
+                "type": "FG",
+                "text": "E.Pineiro 42 yard field goal is GOOD, Center-J.Jansen, Holder-J.Hekker.",
+                "clock": "Q2 1:56"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 27 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 7:18"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "52",
+                      "4/5",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "J.Slye 43 yard field goal is GOOD, Center-C.Cheeseman, Holder-T.Way.",
+                "clock": "Q2 11:27"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 52 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 13:36"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 13,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "38",
+                      "3/3",
+                      "15"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 30 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 9:10"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 31 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger. PENALTY on SEA-Ca.Young, Unnecessary Roughness, 15 yards, enforced between downs.",
+                "clock": "Q2 1:30"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 38 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 11:23"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 32 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 1:43"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "60",
+                      "3/3",
+                      "15"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "C.Golston reported in as eligible.  B.Aubrey 60 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 0:50"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 52 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q2 12:34"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 44 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q2 1:48"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 59 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 4:49"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 45 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 9:40"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 1:08"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 15,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "32",
+                      "1/1",
+                      "4"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 32 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 7:13"
+              },
+              {
+                "type": "FG",
+                "text": "T.Bass 23 yard field goal is GOOD, Center-R.Ferguson, Holder-S.Martin.",
+                "clock": "Q3 2:36"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 16,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "43",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "J.Sanders 57 yard field goal is GOOD, Center-B.Ferguson, Holder-J.Bailey.",
+                "clock": "Q1 2:50"
+              },
+              {
+                "type": "FG",
+                "text": "J.Sanders 52 yard field goal is GOOD, Center-B.Ferguson, Holder-J.Bailey.",
+                "clock": "Q2 4:31"
+              },
+              {
+                "type": "FG",
+                "text": "J.Sanders 54 yard field goal is GOOD, Center-B.Ferguson, Holder-J.Bailey.",
+                "clock": "Q3 8:59"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 43 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 5:28"
+              },
+              {
+                "type": "FG",
+                "text": "J.Sanders 35 yard field goal is GOOD, Center-B.Ferguson, Holder-J.Bailey.",
+                "clock": "Q3 1:24"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 12:31"
+              },
+              {
+                "type": "FG",
+                "text": "J.Sanders 29 yard field goal is GOOD, Center-B.Ferguson, Holder-J.Bailey.",
+                "clock": "Q4 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 17,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "51",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "M.Badgley 41 yard field goal is GOOD, Center-J.McQuaide, Holder-J.Fox.",
+                "clock": "Q1 10:46"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 51 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 0:23"
+              },
+              {
+                "type": "FG",
+                "text": "M.Badgley 30 yard field goal is GOOD, Center-J.McQuaide, Holder-J.Fox.",
+                "clock": "Q4 12:18"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 43 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 1:41"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 18,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/3",
+                      "33.0",
+                      "50",
+                      "5/5",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "J.Slye 36 yard field goal is GOOD, Center-T.Addington, Holder-T.Way.",
+                "clock": "Q2 7:04"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 1:06"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "games": [
+      {
+        "week": 1,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "57",
+                      "3/3",
+                      "15"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "D.Hopkins 51 yard field goal is GOOD, Center-C.Hughlett, Holder-C.Bojorquez.",
+                "clock": "Q1 9:23"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 57 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 2:06"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 40 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:51"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 1:27"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 46 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 11:51"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "52",
+                      "1/1",
+                      "13"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 52 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 4:14"
+              },
+              {
+                "type": "FG",
+                "text": "Brandon Aubrey 38 Yd Field Goal",
+                "clock": "Q2 11:39"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 48 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 40 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 9:05"
+              },
+              {
+                "type": "FG",
+                "text": "B.Grupe 26 yard field goal is GOOD, Center-Z.Wood, Holder-M.Hayball.",
+                "clock": "Q4 5:11"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "65",
+                      "1/1",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 65 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 6:33"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 51 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:02"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/3",
+                      "67.0",
+                      "60",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "G.Joseph 52 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q1 9:03"
+              },
+              {
+                "type": "FG",
+                "text": "G.Joseph 41 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q2 11:11"
+              },
+              {
+                "type": "FG",
+                "text": "G.Joseph 38 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan. Penalty on DAL-J.Thomas, Defensive Offside, declined.",
+                "clock": "Q2 1:06"
+              },
+              {
+                "type": "FG",
+                "text": "G.Joseph 22 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q3 8:42"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 60 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 5:06"
+              },
+              {
+                "type": "FG",
+                "text": "G.Joseph 42 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q4 11:11"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 40 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger. ** Injury Update: NYG-D.Davidson has returned to the game.",
+                "clock": "Q4 6:54"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/3",
+                      "67.0",
+                      "55",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 55 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 12:35"
+              },
+              {
+                "type": "FG",
+                "text": "C.Boswell 41 yard field goal is GOOD, Center-C.Kuntz, Holder-C.Waitman.",
+                "clock": "Q1 7:33"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 8:51"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/3",
+                      "100.0",
+                      "50",
+                      "0/0",
+                      "9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 34 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 11:21"
+              },
+              {
+                "type": "FG",
+                "text": "J.Bates 40 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q2 13:28"
+              },
+              {
+                "type": "FG",
+                "text": "J.Bates 48 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q2 3:57"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 47 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:08"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 8:48"
+              },
+              {
+                "type": "FG",
+                "text": "J.Bates 33 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q3 5:26"
+              },
+              {
+                "type": "FG",
+                "text": "J.Bates 33 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q4 14:12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "29",
+                      "3/3",
+                      "6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "A.Carlson 50 yard field goal is GOOD, Center-T.Pepper, Holder-M.Wishnowsky.",
+                "clock": "Q1 7:14"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 29 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 2:56"
+              },
+              {
+                "type": "FG",
+                "text": "A.Carlson 44 yard field goal is GOOD, Center-T.Pepper, Holder-M.Wishnowsky.",
+                "clock": "Q2 1:30"
+              },
+              {
+                "type": "FG",
+                "text": "A.Carlson 41 yard field goal is GOOD, Center-T.Pepper, Holder-M.Wishnowsky.",
+                "clock": "Q4 4:25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "57",
+                      "1/1",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 34 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 9:32"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 57 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 10,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "46",
+                      "0/0",
+                      "6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 46 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 3:10"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 23 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 1:48"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 39 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q4 14:50"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 38 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q4 10:32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/2",
+                      "50.0",
+                      "53",
+                      "1/1",
+                      "4"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "K.Fairbairn 33 yard field goal is GOOD, Center-J.Weeks, Holder-T.Townsend.",
+                "clock": "Q2 9:10"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 53 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 5:55"
+              },
+              {
+                "type": "FG",
+                "text": " K.Fairbairn 29 yard field goal is GOOD, Center-J.Weeks, Holder-T.Townsend.",
+                "clock": "Q3 7:05"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 64 yard field goal is GOOD, NULLIFIED by Penalty, Center-T.Sieg, Holder-B.Anger.PENALTY on HST-D.Barnett, Unnecessary Roughness, 15 yards, enforced at HST 46 - No Play.",
+                "clock": "Q3 4:21"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/4",
+                      "50.0",
+                      "48",
+                      "4/4",
+                      "9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "A.Seibert 41 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q1 9:01"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 46 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:03"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 48 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.Penalty on DAL-B.Hoffman, Unnecessary Roughness, offsetting.Penalty on WAS-D.Armstrong, Unnecessary Roughness, offsetting.",
+                "clock": "Q4 8:11"
+              },
+              {
+                "type": "FG",
+                "text": "A.Seibert 51 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q4 1:40"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 13,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "33",
+                      "3/3",
+                      "9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " B.Aubrey 23 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 9:43"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 11:44"
+              },
+              {
+                "type": "FG",
+                "text": "G.Gano 46 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q2 3:21"
+              },
+              {
+                "type": "FG",
+                "text": "G.Gano 47 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q4 13:34"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "47",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 35 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 6:23"
+              },
+              {
+                "type": "FG",
+                "text": "C.York 37 yard field goal is GOOD, Center-C.Adomitis, Holder-R.Rehkow.",
+                "clock": "Q2 0:30"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 47 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 14:55"
+              },
+              {
+                "type": "FG",
+                "text": "C.York 29 yard field goal is GOOD, Center-C.Adomitis, Holder-R.Rehkow.",
+                "clock": "Q4 10:24"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 15,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/4",
+                      "75.0",
+                      "52",
+                      "3/3",
+                      "12"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 52 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 4:05"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 45 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 14:12"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 41 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 6:09"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 16,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "58",
+                      "2/2",
+                      "14"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 58 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 9:06"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 49 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger. ** Injury Update: DAL-M.Waletzko has returned to the game.",
+                "clock": "Q2 9:15"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 58 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger. ** Injury Update: TB-K.Merriweather has returned to the game.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 53 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 6:33"
+              },
+              {
+                "type": "FG",
+                "text": "C.McLaughlin 45 yard field goal is GOOD, Center-E.Deckers, Holder-J.Browning.",
+                "clock": "Q3 0:31"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 17,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "0/1",
+                      "0.0",
+                      "0",
+                      "1/1",
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "J.Elliott 31 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q2 1:55"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 26 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+                "clock": "Q3 8:03"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 18,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "41",
+                      "1/1",
+                      "13"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 34 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 8:20"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 41 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.PENALTY on WAS-D.Payne, Unnecessary Roughness, 15 yards, enforced between downs.",
+                "clock": "Q2 12:41"
+              },
+              {
+                "type": "FG",
+                "text": "Z.Gonzalez 47 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q2 4:40"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 36 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 8:52"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 22 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 13:53"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "games": [
+      {
+        "week": 1,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "53",
+                      "2/2",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 41 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 2:34"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 53 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "J.Elliott 58 yard field goal is GOOD, Center-C.Hughlett, Holder-B.Mann.",
+                "clock": "Q3 8:30"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/4",
+                      "100.0",
+                      "64",
+                      "4/4",
+                      "16"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "G.Gano 38 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q1 6:11"
+              },
+              {
+                "type": "FG",
+                "text": "G.Gano 33 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q1 1:05"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 51 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 8:25"
+              },
+              {
+                "type": "FG",
+                "text": "G.Gano 33 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q3 5:38"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 44 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 14:13"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 64 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 46 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q5 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "53",
+                      "0/0",
+                      "6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 53 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 4:21"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 13:49"
+              },
+              {
+                "type": "FG",
+                "text": "C.Santos 30 yard field goal is GOOD, Center-S.Daly, Holder-T.Taylor.",
+                "clock": "Q2 4:15"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "22",
+                      "5/5",
+                      "8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.McManus 53 yard field goal is GOOD, Center-M.Orzech, Holder-D.Whelan.",
+                "clock": "Q4 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 22 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q5 4:40"
+              },
+              {
+                "type": "FG",
+                "text": " B.McManus 34 yard field goal is GOOD, Center-M.Orzech, Holder-D.Whelan.",
+                "clock": "Q5 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "35",
+                      "4/5",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " N.Folk 25 yard field goal is GOOD, Center-T.Hennessy, Holder-A.McNamara.",
+                "clock": "Q1 7:43"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 35 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 4:57"
+              },
+              {
+                "type": "FG",
+                "text": "N.Folk 48 yard field goal is GOOD, Center-T.Hennessy, Holder-A.McNamara.",
+                "clock": "Q3 0:57"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "2/2",
+                      "100.0",
+                      "28",
+                      "3/3",
+                      "9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " R.Fitzgerald 31 yard field goal is GOOD, Center-J.Jansen, Holder-S.Martin.",
+                "clock": "Q1 9:08"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 23 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 4:48"
+              },
+              {
+                "type": "FG",
+                "text": "R.Fitzgerald 55 yard field goal is GOOD, Center-J.Jansen, Holder-S.Martin.",
+                "clock": "Q2 0:20"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 28 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 9:20"
+              },
+              {
+                "type": "FG",
+                "text": " R.Fitzgerald 33 yard field goal is GOOD, Center-J.Jansen, Holder-S.Martin.",
+                "clock": "Q4 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/3",
+                      "100.0",
+                      "61",
+                      "5/5",
+                      "14"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 47 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 6:14"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 61 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 7:22"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 29 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 12:45"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "24",
+                      "3/3",
+                      "6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " B.Aubrey 24 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 10:34"
+              },
+              {
+                "type": "FG",
+                "text": " W.Lutz 42 yard field goal is GOOD, Center-M.Fraboni, Holder-J.Crawshaw.",
+                "clock": "Q3 6:02"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/2",
+                      "50.0",
+                      "26",
+                      "2/2",
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "C.Ryland 48 yard field goal is GOOD, Center-A.Brewer, Holder-P.O'Donnell.",
+                "clock": "Q1 3:38"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 26 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 7:15"
+              },
+              {
+                "type": "FG",
+                "text": "C.Ryland 34 yard field goal is GOOD, Center-A.Brewer, Holder-P.O'Donnell.",
+                "clock": "Q3 2:31"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "50",
+                      "4/4",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " D.Carlson 35 yard field goal is GOOD, Center-J.Bobenmoyer, Holder-A.Cole.",
+                "clock": "Q1 7:55"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 50 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 5:36"
+              },
+              {
+                "type": "FG",
+                "text": "D.Carlson 45 yard field goal is GOOD, Center-J.Bobenmoyer, Holder-A.Cole.",
+                "clock": "Q1 2:02"
+              },
+              {
+                "type": "FG",
+                "text": " D.Carlson 38 yard field goal is GOOD, Center-J.Bobenmoyer, Holder-A.Cole.",
+                "clock": "Q2 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/2",
+                      "50.0",
+                      "42",
+                      "3/3",
+                      "6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 42 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 0:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 13,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/3",
+                      "100.0",
+                      "49",
+                      "2/2",
+                      "11"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Aubrey 49 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 10:22"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 36 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 4:09"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 26 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 5:16"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "defensive",
+                "labels": [
+                  "TOT",
+                  "SOLO",
+                  "SACKS",
+                  "TFL",
+                  "PD",
+                  "QB HTS",
+                  "TD"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1",
+                      "1",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "5/5",
+                      "100.0",
+                      "63",
+                      "1/1",
+                      "16"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "J.Bates 38 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q1 10:46"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 57 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 8:07"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 42 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 9:23"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 55 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:50"
+              },
+              {
+                "type": "FG",
+                "text": "J.Bates 47 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q2 0:00"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 63 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 2:49"
+              },
+              {
+                "type": "FG",
+                "text": " J.Bates 46 yard field goal is GOOD, Center-H.Hatten, Holder-J.Fox.",
+                "clock": "Q4 11:50"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 29 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 3:42"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 15,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "rushing",
+                "labels": [
+                  "CAR",
+                  "YDS",
+                  "AVG",
+                  "TD",
+                  "LONG"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1",
+                      "6",
+                      "6.0",
+                      "0",
+                      "6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "4/6",
+                      "66.7",
+                      "41",
+                      "2/2",
+                      "14"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "W.Reichard 29 yard field goal is GOOD, Center-A.DePaola, Holder-R.Wright.",
+                "clock": "Q2 1:48"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 37 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:03"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 26 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 11:14"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 41 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 4:50"
+              },
+              {
+                "type": "FG",
+                "text": " W.Reichard 53 yard field goal is GOOD, Center-A.DePaola, Holder-R.Wright.",
+                "clock": "Q4 1:08"
+              },
+              {
+                "type": "FG",
+                "text": " B.Aubrey 41 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 0:19"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 16,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/1",
+                      "100.0",
+                      "33",
+                      "2/2",
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " B.Aubrey 33 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 14:04"
+              },
+              {
+                "type": "FG",
+                "text": "C.Dicker 37 yard field goal is GOOD, Center-J.Harris, Holder-J.Scott.",
+                "clock": "Q3 11:51"
+              },
+              {
+                "type": "FG",
+                "text": "C.Dicker 27 yard field goal is GOOD, Center-J.Harris, Holder-J.Scott.",
+                "clock": "Q4 8:57"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 17,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "3/4",
+                      "75.0",
+                      "52",
+                      "3/3",
+                      "12"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": " J.Moody 29 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q1 4:44"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 42 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q2 0:19"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 52 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q3 4:42"
+              },
+              {
+                "type": "FG",
+                "text": "J.Moody 23 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q3 0:16"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 51 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q4 3:59"
+              },
+              {
+                "type": "FG",
+                "text": "J.Moody 51 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+                "clock": "Q4 2:09"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week": 18,
+        "teams": [
+          {
+            "boxScore": [
+              {
+                "category": "kicking",
+                "labels": [
+                  "FG",
+                  "PCT",
+                  "LONG",
+                  "XP",
+                  "PTS"
+                ],
+                "players": [
+                  {
+                    "name": "Brandon Aubrey",
+                    "stats": [
+                      "1/2",
+                      "50.0",
+                      "22",
+                      "2/2",
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "drives": [
+          {
+            "plays": [
+              {
+                "type": "FG",
+                "text": "B.Sauls 45 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q1 9:15"
+              },
+              {
+                "type": "FG",
+                "text": "B.Aubrey 22 yard field goal is GOOD, Center-T.Sieg, Holder-B.Anger.",
+                "clock": "Q1 5:21"
+              },
+              {
+                "type": "FG",
+                "text": "B.Sauls 35 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q1 1:17"
+              },
+              {
+                "type": "FG",
+                "text": "B.Sauls 23 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q2 9:45"
+              },
+              {
+                "type": "FG",
+                "text": "B.Sauls 30 yard field goal is GOOD, Center-C.Kreiter, Holder-J.Gillan.",
+                "clock": "Q4 9:23"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
