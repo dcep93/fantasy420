@@ -45,65 +45,76 @@ export default function PlayerStats() {
       <div>
         {!stats.loading && !matches.length && <p>No player stats found for “{nameFilter}”.</p>}
         {matches
-          .map((d, i) => (
-            <div key={i} style={{ display: "flex" }}>
-              <pre>
-                {JSON.stringify(
-                  { index: i + 1, ...d, years: undefined },
-                  null,
-                  2
-                )}
-              </pre>
-              <div style={{ display: "flex" }}>
-                {d.years
-                  .slice()
-                  .reverse()
-                  .map((y) => ({ y, w: allWrapped[y.year] }))
-                  .map((o) => ({
-                    ...o,
-                    id: Object.values(o.w?.nflPlayers || {}).find(
-                      (p) => p.name === d.name
-                    )?.id,
-                  }))
-                  .map((o) => ({
-                    ...o,
-                    owner: Object.values(o.w?.ffTeams || {}).find((t) =>
-                      t.rosters[0]?.rostered.includes(o.id!)
-                    )?.name,
-                  }))
-                  .map((o) => ({
-                    owner: o.owner,
-                    ...o.y,
-                    ...getPointsPerGame(o.y.scores),
-                    ...positionRanks[o.y.year]?.[d.position]?.[d.name],
-                    scores: o.y?.scores.map((score, i) =>
-                      (({ owner }) => ({
-                        week: i + 1,
-                        state: !owner
-                          ? "unowned"
-                          : owner?.rosters[i + 1]?.starting.includes(o.id!)
-                          ? "started"
-                          : "benched",
-                        score,
-                        owner,
-                      }))({
-                        owner: Object.values(o.w?.ffTeams || {}).find((t) =>
-                          t.rosters[i + 1]?.rostered.includes(o.id!)
-                        ),
-                      })
-                    ),
-                  }))
-                  .map((o, j) => (
-                    <div key={j}>
-                      <pre>
-                        {JSON.stringify({ ...o, scores: undefined }, null, 2)}
-                      </pre>
-                      <Chart delayMs={100 * (10 * i + j)} scores={o.scores} />
-                    </div>
-                  ))}
+          .map((d, i) => {
+            const yDomain: [number, number] = [0, 0];
+            for (const year of d.years) {
+              for (const score of year.scores) {
+                if (score === null || !Number.isFinite(score)) continue;
+                yDomain[0] = Math.min(yDomain[0], Math.floor(score));
+                yDomain[1] = Math.max(yDomain[1], Math.ceil(score));
+              }
+            }
+            if (yDomain[0] === yDomain[1]) yDomain[1] = 1;
+            return (
+              <div key={i} style={{ display: "flex" }}>
+                <pre>
+                  {JSON.stringify(
+                    { index: i + 1, ...d, years: undefined },
+                    null,
+                    2
+                  )}
+                </pre>
+                <div style={{ display: "flex" }}>
+                  {d.years
+                    .slice()
+                    .reverse()
+                    .map((y) => ({ y, w: allWrapped[y.year] }))
+                    .map((o) => ({
+                      ...o,
+                      id: Object.values(o.w?.nflPlayers || {}).find(
+                        (p) => p.name === d.name
+                      )?.id,
+                    }))
+                    .map((o) => ({
+                      ...o,
+                      owner: Object.values(o.w?.ffTeams || {}).find((t) =>
+                        t.rosters[0]?.rostered.includes(o.id!)
+                      )?.name,
+                    }))
+                    .map((o) => ({
+                      owner: o.owner,
+                      ...o.y,
+                      ...getPointsPerGame(o.y.scores),
+                      ...positionRanks[o.y.year]?.[d.position]?.[d.name],
+                      scores: o.y?.scores.map((score, i) =>
+                        (({ owner }) => ({
+                          week: i + 1,
+                          state: !owner
+                            ? "unowned"
+                            : owner?.rosters[i + 1]?.starting.includes(o.id!)
+                            ? "started"
+                            : "benched",
+                          score,
+                          owner,
+                        }))({
+                          owner: Object.values(o.w?.ffTeams || {}).find((t) =>
+                            t.rosters[i + 1]?.rostered.includes(o.id!)
+                          ),
+                        })
+                      ),
+                    }))
+                    .map((o, j) => (
+                      <div key={j}>
+                        <pre>
+                          {JSON.stringify({ ...o, scores: undefined }, null, 2)}
+                        </pre>
+                        <Chart delayMs={100 * (10 * i + j)} scores={o.scores} yDomain={yDomain} />
+                      </div>
+                    ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
       </div>
     </div>
   );

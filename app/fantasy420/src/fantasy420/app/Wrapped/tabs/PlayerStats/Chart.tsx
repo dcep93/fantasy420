@@ -113,6 +113,7 @@ const Marker = (props: {
 export default function Chart(props: {
   delayMs: number;
   scores: ScorePoint[];
+  yDomain: [number, number];
 }) {
   const [visible, setVisible] = useState(false);
   setTimeout(() => setVisible(true), props.delayMs);
@@ -134,7 +135,7 @@ export default function Chart(props: {
             domain={[1, "dataMax"]}
             allowDecimals={false}
           />
-          <YAxis width={40} allowDecimals={false} />
+          <YAxis width={40} allowDecimals={false} domain={props.yDomain} />
           <Tooltip
             contentStyle={{
               backgroundColor: NIGHT_COLORS.tooltip,

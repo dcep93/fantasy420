@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { NIGHT_COLORS } from "../../../theme";
 
-const { tooltipSpy } = vi.hoisted(() => ({ tooltipSpy: vi.fn() }));
+const { tooltipSpy, yAxisSpy } = vi.hoisted(() => ({ tooltipSpy: vi.fn(), yAxisSpy: vi.fn() }));
 
 vi.mock("recharts", () => ({
   ComposedChart: ({ children }: { children: ReactNode }) => (
@@ -20,7 +20,7 @@ vi.mock("recharts", () => ({
     return null;
   },
   XAxis: () => null,
-  YAxis: () => null,
+  YAxis: (props: unknown) => { yAxisSpy(props); return null; },
 }));
 
 import Chart from "./Chart";
@@ -28,6 +28,7 @@ import Chart from "./Chart";
 beforeEach(() => {
   vi.useFakeTimers();
   tooltipSpy.mockClear();
+  yAxisSpy.mockClear();
 });
 
 afterEach(() => {
@@ -39,6 +40,7 @@ test("applies the night theme to every tooltip text layer", () => {
   render(
     <Chart
       delayMs={0}
+      yDomain={[-2, 40]}
       scores={[
         {
           week: 14,
@@ -52,6 +54,9 @@ test("applies the night theme to every tooltip text layer", () => {
 
   act(() => vi.advanceTimersByTime(0));
 
+  expect(yAxisSpy).toHaveBeenCalledWith(
+    expect.objectContaining({ domain: [-2, 40] })
+  );
   expect(tooltipSpy).toHaveBeenCalledWith(
     expect.objectContaining({
       contentStyle: {

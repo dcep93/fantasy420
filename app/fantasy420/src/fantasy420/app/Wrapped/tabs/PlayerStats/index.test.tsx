@@ -10,9 +10,9 @@ vi.mock("../../allWrapped", () => ({ default: {
     ffTeams: {},
   },
 } }));
-vi.mock("./Chart", () => ({ default: ({ scores }: { scores: unknown }) => {
+vi.mock("./Chart", () => ({ default: ({ scores, yDomain }: { scores: unknown; yDomain: [number, number] }) => {
   chartUpdates(scores);
-  return <div data-testid="scores">{JSON.stringify(scores)}</div>;
+  return <div data-testid="scores" data-domain={JSON.stringify(yDomain)}>{JSON.stringify(scores)}</div>;
 } }));
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); selectedScope.year = "all"; });
@@ -52,6 +52,9 @@ test("shows fetched 2026 and historical scores, refreshed totals/ranks, and retr
   expect(container.textContent).toContain('"year": 2025');
   expect(container.textContent).toContain('"year": 2026');
   expect(screen.getAllByTestId("scores")).toHaveLength(2);
+  for (const chart of screen.getAllByTestId("scores")) {
+    expect(chart).toHaveAttribute("data-domain", "[0,11]");
+  }
   expect(container.textContent).toContain("Totals combine all available seasons.");
 });
 
@@ -62,7 +65,7 @@ test("renders cached data once, then all remote data, without requesting history
     return [`https://dcep93.github.io/nflquery/data_v6/${year}.json`, {
       year, players: year === 2025 ? [{
         name: "Tyler Warren", position: "WR", total: 188.5,
-        years: [{ year, total: 188.5, scores: [188.5] }],
+        years: [{ year, total: 188.5, scores: [-2, 190.5, null] }],
       }] : [],
     }] as const;
   }));
@@ -84,6 +87,7 @@ test("renders cached data once, then all remote data, without requesting history
     await waitFor(() => expect(page.container.textContent).toContain('"total": 188.5'));
     expect(screen.getByRole("status")).toHaveTextContent("Loading player stats…");
     expect(screen.queryAllByTestId("scores")).toHaveLength(1);
+    expect(screen.getByTestId("scores")).toHaveAttribute("data-domain", "[-2,191]");
     expect(chartUpdates).toHaveBeenCalledTimes(1); // One cached-data render.
     expect(page.container.textContent).not.toContain("/22");
     expect(fetchMock).toHaveBeenCalledTimes(visit + 1);
@@ -97,6 +101,9 @@ test("renders cached data once, then all remote data, without requesting history
     await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
     expect(page.container.textContent).toContain('"total": 198.8');
     expect(screen.queryAllByTestId("scores")).toHaveLength(2);
+    for (const chart of screen.getAllByTestId("scores")) {
+      expect(chart).toHaveAttribute("data-domain", "[-2,191]");
+    }
     expect(chartUpdates).toHaveBeenCalledTimes(3); // One update of the two charts.
     // Simulate the parent's extension refresh: ownership changes, not scores.
     const allWrapped = (await import("../../allWrapped")).default;
