@@ -36,10 +36,32 @@
   overflow-wrap: anywhere;
 }
 
+.draft-board-grid__card:hover {
+  opacity: 1;
+}
+
+.draft-board-result-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 1em;
+  margin: 0 0.75em 0.5em;
+  font-size: 0.8em;
+}
+
+.draft-board-result-control label {
+  cursor: pointer;
+}
+
+.draft-board-result-control span {
+  color: var(--night-text-muted);
+}
+
 .draft-board-grid__card {
   color: var(--night-position-text) !important;
   font-size: 0.7em;
   overflow-wrap: anywhere;
+  opacity: var(--draft-result-opacity, 1);
 }
 
 .draft-board-grid__player-name {

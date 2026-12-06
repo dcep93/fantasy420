@@ -7,6 +7,7 @@ import {
   DraftBoardGrid,
 } from "./DraftBoardGrid";
 import { getPerformance, PerformanceType } from "./DraftValue";
+import { getDraftResultOpacities } from "./draftResultOpacity";
 
 export type { DraftBoardColumn, DraftBoardEntry } from "./DraftBoardGrid";
 export { formatDraftBoardSummary } from "./DraftBoardGrid";
@@ -81,11 +82,13 @@ export function DraftBoardForSeason({
   wrapped: WrappedType;
 }) {
   const [order, setOrder] = useState<DraftBoardOrder>("round");
+  const [highlightResults, setHighlightResults] = useState(false);
   const performance = getPerformance(wrapped);
   const columns = sortDraftBoardColumns(
     getDraftBoardColumns(wrapped, performance, getCompositeForYear(year)),
     order
   );
+  const resultOpacities = highlightResults ? getDraftResultOpacities(columns) : undefined;
 
   const toggleOrder = () =>
     setOrder((current) => (current === "round" ? "position" : "round"));
@@ -101,36 +104,52 @@ export function DraftBoardForSeason({
   }
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label={`Draft board sorted by ${
-        order === "round" ? "rounds" : "position"
-      }. Click to sort by ${order === "round" ? "position" : "rounds"}.`}
-      data-testid="draft-board"
-      onClick={toggleOrder}
-      onKeyDown={toggleOrderFromKeyboard}
-      style={{
-        cursor: "pointer",
-        display: "inline-block",
-        minWidth: "100%",
-      }}
-    >
+    <>
+      <div className="draft-board-result-control">
+        <label>
+          <input
+            type="checkbox"
+            checked={highlightResults}
+            onChange={(event) => setHighlightResults(event.currentTarget.checked)}
+          />{" "}
+          Highlight hits and misses
+        </label>
+        {highlightResults && (
+          <span>Brighter = bigger rise or fall from positional draft rank. Hover to read.</span>
+        )}
+      </div>
       <div
-        aria-live="polite"
+        role="button"
+        tabIndex={0}
+        aria-label={`Draft board sorted by ${
+          order === "round" ? "rounds" : "position"
+        }. Click to sort by ${order === "round" ? "position" : "rounds"}.`}
+        data-testid="draft-board"
+        onClick={toggleOrder}
+        onKeyDown={toggleOrderFromKeyboard}
         style={{
-          color: "var(--night-text-muted)",
-          fontSize: "0.8em",
-          margin: "0 0.75em 0.35em",
+          cursor: "pointer",
+          display: "inline-block",
+          minWidth: "100%",
         }}
       >
-        Sorted by {order === "round" ? "rounds" : "position"} · click board
-        to switch
+        <div
+          aria-live="polite"
+          style={{
+            color: "var(--night-text-muted)",
+            fontSize: "0.8em",
+            margin: "0 0.75em 0.35em",
+          }}
+        >
+          Sorted by {order === "round" ? "rounds" : "position"} · click board
+          to switch
+        </div>
+        <DraftBoardGrid
+          columns={columns}
+          getCardColor={(entry) => POSITION_COLORS[entry.player.position]}
+          getCardOpacity={resultOpacities ? (entry) => resultOpacities.get(entry.pick.pickIndex) : undefined}
+        />
       </div>
-      <DraftBoardGrid
-        columns={columns}
-        getCardColor={(entry) => POSITION_COLORS[entry.player.position]}
-      />
-    </div>
+    </>
   );
 }

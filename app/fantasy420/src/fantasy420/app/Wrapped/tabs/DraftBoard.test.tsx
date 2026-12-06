@@ -10,6 +10,75 @@ import {
   sortDraftBoardColumns,
 } from "./DraftBoard";
 import { getPerformance } from "./DraftValue";
+import { getDraftResultOpacities } from "./draftResultOpacity";
+
+const resultEntry = (pickIndex: number, position: string, draftRank: number, totalRank?: number): DraftBoardColumn[number] => ({
+  pick: { pickIndex, playerId: pickIndex },
+  player: { id: String(pickIndex), name: String(pickIndex), position, total: totalRank === undefined ? 0 : 100 },
+  performance: { draftRank, totalRank },
+  team: { id: "team", name: "Manager" },
+} as DraftBoardColumn[number]);
+
+test("emphasizes both rank-change extremes within each position and fades unchanged results", () => {
+  const receivers = Array.from({ length: 9 }, (_, rank) => resultEntry(rank, "WR", rank, rank % 2 === 0 ? 8 - rank : rank));
+  const quarterbacks = Array.from({ length: 3 }, (_, rank) => resultEntry(9 + rank, "QB", rank, 2 - rank));
+  const columns = [receivers, quarterbacks];
+  const opacity = getDraftResultOpacities(columns);
+  expect(opacity.get(0)).toBe(1); // WR1 -> WR9: strongest miss.
+  expect(opacity.get(8)).toBe(1); // WR9 -> WR1: strongest hit.
+  expect(opacity.get(2)).toBeCloseTo(0.55);
+  expect(opacity.get(6)).toBeCloseTo(0.55);
+  expect(opacity.get(4)).toBe(0.1);
+  expect(opacity.get(9)).toBe(1); // Smaller QB pool gets its own scale.
+  expect(opacity.get(11)).toBe(1);
+  expect(opacity.get(10)).toBe(0.1);
+  expect(getDraftResultOpacities(columns.map((column) => [...column].reverse()))).toEqual(opacity);
+});
+
+test("keeps zero-point early picks visible as busts, but does not classify missing or preseason results", () => {
+  const missing = { ...resultEntry(3, "WR", 3, 3), performance: undefined };
+  const opacity = getDraftResultOpacities([[
+    resultEntry(0, "WR", 0), resultEntry(1, "WR", 1, 0),
+    resultEntry(2, "WR", 2, 1), missing,
+  ]]);
+  expect(opacity.get(0)).toBe(1);
+  expect(opacity.get(1)).toBe(1);
+  expect(opacity.get(3)).toBe(1);
+  expect([...getDraftResultOpacities([[resultEntry(0, "WR", 0), resultEntry(1, "WR", 1)]]).values()]).toEqual([1, 1]);
+  expect([...getDraftResultOpacities([[resultEntry(0, "TE", 0, 0)]]).values()]).toEqual([0.1]);
+});
+
+test("checkbox changes opacity without sorting, survives sorting, and recalculates when results change", () => {
+  const { rerender } = render(<DraftBoardForSeason year="2025" wrapped={allWrapped["2025"]} />);
+  const checkbox = screen.getByRole("checkbox", { name: "Highlight hits and misses" });
+  const board = screen.getByTestId("draft-board");
+  const cards = () => screen.getAllByTestId(/^draft-pick-/);
+  const opacityByPick = () => Object.fromEntries(cards().map((card) => [card.dataset.testid, card.style.getPropertyValue("--draft-result-opacity")]));
+  expect(checkbox).not.toBeChecked();
+  expect(cards().every((card) => !card.style.getPropertyValue("--draft-result-opacity"))).toBe(true);
+  fireEvent.click(checkbox);
+  expect(checkbox).toBeChecked();
+  expect(board).toHaveAccessibleName(/sorted by rounds/i);
+  const highlighted = opacityByPick();
+  expect(Object.values(highlighted)).toContain("0.1");
+  expect(Object.values(highlighted)).toContain("1");
+  expect(Object.values(highlighted).some((value) => Number(value) > 0.1 && Number(value) < 1)).toBe(true);
+  fireEvent.keyDown(checkbox, { key: " " });
+  expect(board).toHaveAccessibleName(/sorted by rounds/i);
+  fireEvent.click(cards()[0]);
+  expect(board).toHaveAccessibleName(/sorted by position/i);
+  expect(opacityByPick()).toEqual(highlighted);
+  fireEvent.click(checkbox);
+  expect(cards().every((card) => !card.style.getPropertyValue("--draft-result-opacity"))).toBe(true);
+  expect(board).toHaveAccessibleName(/sorted by position/i);
+  fireEvent.click(checkbox);
+  rerender(<DraftBoardForSeason year="2026" wrapped={{
+    ...allWrapped["2025"],
+    nflPlayers: Object.fromEntries(Object.entries(allWrapped["2025"].nflPlayers).map(([id, player]) => [id, { ...player, total: 0 }])),
+  }} />);
+  expect(checkbox).toBeChecked();
+  expect(cards().every((card) => card.style.getPropertyValue("--draft-result-opacity") === "1")).toBe(true);
+});
 
 test("formats pick, composite ADP, and both positional ranks", () => {
   expect(

@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 import { bubbleStyle } from "..";
 import { WrappedType } from "../../FetchWrapped";
@@ -61,12 +61,14 @@ export function DraftBoardCardContent({ entry }: { entry: DraftBoardEntry }) {
 export function DraftBoardGrid({
   columns,
   getCardColor,
+  getCardOpacity,
   getCardLabel,
   pickTestIdPrefix = "draft-pick",
   renderCardContent,
 }: {
   columns: DraftBoardColumn[];
   getCardColor: (entry: DraftBoardEntry) => string | undefined;
+  getCardOpacity?: (entry: DraftBoardEntry) => number | undefined;
   getCardLabel?: (entry: DraftBoardEntry) => string | undefined;
   pickTestIdPrefix?: string;
   renderCardContent?: (entry: DraftBoardEntry) => ReactNode;
@@ -96,7 +98,8 @@ export function DraftBoardGrid({
               style={{
                 ...bubbleStyle,
                 backgroundColor: getCardColor(entry),
-              }}
+                "--draft-result-opacity": getCardOpacity?.(entry),
+              } as CSSProperties}
             >
               {renderCardContent ? (
                 renderCardContent(entry)
