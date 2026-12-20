@@ -127,7 +127,7 @@ export default function Wrapped() {
             </div> : yearKey === ALL_YEARS && seasonOnlyViews[toRenderKey] ? <div style={bubbleStyle}>
               <p>{seasonOnlyViews[toRenderKey]} Select a year to view {toRenderKey}.</p>
               <button onClick={() => chooseYear(currentYear)}>View {currentYear}</button>
-            </div> : yearKey === ALL_YEARS && !["PlayerStats", "PositionTrends", "SpiciestMatchups", "SinglePlay", "json"].includes(toRenderKey)
+            </div> : yearKey === ALL_YEARS && !["PlayerStats", "PositionTrends", "SpiciestMatchups", "SinglePlay", "Injuries", "json"].includes(toRenderKey)
               ? <AllYears tab={toRenderKey} seasons={allWrapped} /> : ["AllTimeRecords", "HeadToHead", "Simps"].includes(toRenderKey)
               ? <AllYears tab={toRenderKey} seasons={{ [yearKey]: allWrapped[yearKey] }} /> : <Tab />}
           </ErrorBoundary>
@@ -344,6 +344,7 @@ export const wrappedModules: { [key: string]: () => JSX.Element } = {
 };
 
 export const wrappedModuleLabels: Record<string, string> = {
+  Injuries: "Injury Luck",
   WaiverImpact: "Waiver Impact",
   ReachesAndSteals: "ReachesAndSteals",
 };

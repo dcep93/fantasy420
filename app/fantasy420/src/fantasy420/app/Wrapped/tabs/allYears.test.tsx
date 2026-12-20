@@ -215,6 +215,7 @@ test("every remaining view has an explicit scope policy and every pooled report 
     "PositionTrends",
     "SpiciestMatchups",
     "SinglePlay",
+    "Injuries",
     "json",
   ]);
   const h = buildHistory(allWrapped);

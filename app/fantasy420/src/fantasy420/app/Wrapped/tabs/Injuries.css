@@ -1,0 +1,95 @@
+.injury-luck {
+  max-width: 1300px;
+  padding: 0 1rem 2rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.injury-luck p { margin: .5rem 0; }
+.injury-intro, .injury-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.injury-luck details { margin: .5rem 0 1rem; max-width: 85ch; }
+.injury-luck summary, .injury-luck button { cursor: pointer; }
+.injury-luck summary, .injury-clear, .injury-grid article div:last-child b { color: var(--night-link); }
+.injury-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: start;
+}
+.injury-grid section {
+  background: var(--night-surface);
+  border: 1px solid var(--night-border);
+  border-radius: 1rem;
+  padding: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.injury-grid h2 { margin: 0; font-size: 1.2rem; }
+.injury-rank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6ch 7ch 7ch;
+  gap: .7rem;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  padding: .7rem .4rem;
+  border: 0;
+  border-bottom: 1px solid var(--night-border);
+  background: transparent;
+  font: inherit;
+}
+.injury-rank > :first-child { text-align: left; }
+.injury-rank:hover, .injury-rank[aria-pressed=true] { background: var(--night-surface-alt); }
+.injury-rank[aria-pressed=true] { box-shadow: inset 3px 0 var(--night-link); }
+.injury-labels, .injury-luck small, .injury-grid p, .injury-intro span, .injury-grid article span {
+  color: var(--night-text-muted);
+  font-size: .875rem;
+}
+.injury-scale {
+  display: block;
+  position: relative;
+  background: var(--night-grid);
+  margin-top: .45rem;
+  height: 5px;
+}
+.injury-scale span { position: absolute; height: 100%; }
+.injury-scale::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  height: 9px;
+  border-left: 1px solid var(--night-text-muted);
+}
+.injury-search { margin-bottom: .5rem; }
+.injury-search input, .injury-clear {
+  font: inherit;
+  padding: .45rem;
+  max-width: 100%;
+  border: 1px solid var(--night-border);
+  border-radius: .4rem;
+}
+.injury-grid article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13ch, 32%);
+  gap: .75rem;
+  border-top: 1px solid var(--night-border);
+  padding: .8rem 0;
+}
+.injury-grid article div:last-child { text-align: right; }
+.injury-grid small { display: block; margin-top: .15rem; }
+.injury-clear { margin: .5rem 0; }
+@media (max-width: 950px) {
+  .injury-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .injury-luck { padding: 0 .5rem 1rem; }
+  .injury-grid section { padding: .75rem .5rem; }
+  .injury-rank { font-size: .875rem; gap: .25rem; padding: .6rem .25rem; }
+  .injury-labels, .injury-luck small, .injury-grid article span { font-size: .78rem; }
+}

@@ -478,50 +478,6 @@ export function aggregateReports(
         }),
       ),
     ];
-  if (tab === "Injuries") {
-    const events: Cell[][] = [];
-    for (const t of teams)
-      for (const id of t.roster.rostered) {
-        const p = t.wrapped.nflPlayers[id],
-          next = Number(t.week) + 1,
-          cutoff = t.wrapped.latestScoringPeriod ?? Infinity;
-        if (
-          !p ||
-          p.position === "DST" ||
-          next > cutoff ||
-          p.scores[next] !== 0 ||
-          t.team.rosters[next]?.starting.includes(id) ||
-          (!t.roster.starting.includes(id) && !(p.scores[t.week] ?? 0))
-        )
-          continue;
-        const weeks: number[] = [];
-        for (let week = next; week <= cutoff && p.scores[week] === 0; week++)
-          weeks.push(week);
-        events.push([
-          t.year,
-          t.team.name,
-          p.name,
-          Number(t.week),
-          weeks.length,
-          weeks.join(", "),
-        ]);
-      }
-    return [
-      report(
-        "Possible injury absences",
-        [
-          "Year",
-          "Manager",
-          "Player",
-          "Last active week",
-          "Zero-score weeks",
-          "Weeks",
-        ],
-        events.sort((a, b) => Number(b[4]) - Number(a[4])),
-        "Heuristic: a rostered player stopped scoring and was no longer started the following week. Byes and benchings can also cause this; these are not confirmed injuries.",
-      ),
-    ];
-  }
   if (tab === "DraftValue" || tab === "ReachesAndSteals") {
     const picks: {
       year: string;
