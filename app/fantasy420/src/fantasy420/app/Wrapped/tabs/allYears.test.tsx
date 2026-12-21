@@ -13,6 +13,8 @@ import {
 import { buildHistory, managerReports } from "./allYearsData";
 import { aggregateReports } from "./allYearsReports";
 import { AggregateTable } from "./AllYears";
+import { nflRecords, RecordsView } from "./AllTimeRecords";
+import * as playerStats from "./PlayerStats/usePlayerStats";
 
 function season(
   year: string,
@@ -251,4 +253,58 @@ test("aggregate tables sort numerically, filter, and preserve year context", () 
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "2024" } });
   expect(screen.getAllByRole("row")).toHaveLength(2);
   expect(screen.getAllByRole("row")[1]).toHaveTextContent("20242");
+});
+
+const recordPlayers = [
+  {
+    name: "Two Seasons", position: "WR", total: 600,
+    years: [
+      { year: 2021, total: 310, scores: [310, null] },
+      { year: 2022, total: 290, scores: [290, 0] },
+    ],
+  },
+  {
+    name: "LaDainian Tomlinson", position: "RB", total: 481.1,
+    years: [{ year: 2006, total: 481.1, scores: [250, 231.1] }],
+  },
+];
+
+test("NFL single-season records rank each season independently and respect the selected year", () => {
+  const all = nflRecords(recordPlayers, "all", "season");
+  expect(all.years).toEqual([2006, 2021, 2022]);
+  expect(all.table.rows).toEqual([
+    ["LaDainian Tomlinson", 2006, 481.1, "RB"],
+    ["Two Seasons", 2021, 310, "WR"],
+    ["Two Seasons", 2022, 290, "WR"],
+  ]);
+  expect(nflRecords(recordPlayers, "2022", "season").table.rows).toEqual([
+    ["Two Seasons", 2022, 290, "WR"],
+  ]);
+  expect(nflRecords(recordPlayers, "all", "career").table.rows[0][2]).toBe(600);
+  expect(nflRecords(recordPlayers, "all", "week").table.rows.at(-1)).toEqual(
+    ["Two Seasons", 2022, 0, "WR", 2],
+  );
+  expect(nflRecords(recordPlayers, "all", "week").table.rows).toHaveLength(5);
+});
+
+test("records open on the NFL season leader and keep league history separate", () => {
+  const stats = vi.spyOn(playerStats, "usePlayerStats").mockReturnValue({
+    data: recordPlayers, loading: false, failedYears: [], retry: vi.fn(),
+  });
+  try {
+    const seasons = { 2021: season("2021", [12], [4]) };
+    render(<RecordsView year="all" seasons={seasons} />);
+    expect(screen.getByRole("button", { name: "Single season" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("LaDainian Tomlinson · 2006")).toBeInTheDocument();
+    expect(screen.getByText("481.10 pts")).toBeInTheDocument();
+    expect(screen.getByText(/NFL history · 2006–2022/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Career" }));
+    expect(screen.getAllByRole("row")[1]).toHaveTextContent("Two Seasons2600");
+    fireEvent.click(screen.getByRole("button", { name: "Manager lows" }));
+    expect(screen.getByText(/Our league · 2021/)).toBeInTheDocument();
+    expect(screen.getAllByRole("row")[1]).toHaveTextContent("Team 9 20214");
+    expect(screen.queryByText(/Tomlinson/)).toBeNull();
+  } finally {
+    stats.mockRestore();
+  }
 });

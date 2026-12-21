@@ -21,8 +21,6 @@ import {
   Seasons,
 } from "./allYearsData";
 import { aggregateReports } from "./allYearsReports";
-import { usePlayerStats } from "./PlayerStats/usePlayerStats";
-import LoadStatus from "./PlayerStats/LoadStatus";
 
 export default function AllYears({
   tab,
@@ -104,13 +102,6 @@ export default function AllYears({
             </ScatterChart>
           </ResponsiveContainer>
         </div>
-      )}
-      {tab === "AllTimeRecords" && (
-        <NFLHistoryRecords
-          year={
-            Object.keys(seasons).length === 1 ? Object.keys(seasons)[0] : "all"
-          }
-        />
       )}
       {reports.map((r) => (
         <AggregateTable key={`${tab}/${r.title}`} report={r} />
@@ -205,6 +196,7 @@ export function AggregateTable({ report }: { report: Report }) {
   } | null>(null);
   const [limit, setLimit] = useState(50);
   const rows = useMemo(() => {
+    if (!filter && !sort) return report.rows;
     const result = report.rows.filter((row) =>
       row.some((cell) =>
         String(cell).toLowerCase().includes(filter.toLowerCase()),
@@ -257,7 +249,7 @@ export function AggregateTable({ report }: { report: Report }) {
         />
       </label>
       <p style={{ color: NIGHT_COLORS.mutedText }}>
-        {rows.length} results · click a column to sort
+        {rows.length.toLocaleString()} {rows.length === 1 ? "result" : "results"} · click a column to sort
       </p>
       {rows.length === 0 ? (
         <p>No matching records in the selected years.</p>
@@ -347,69 +339,5 @@ export function AggregateTable({ report }: { report: Report }) {
         </button>
       )}
     </section>
-  );
-}
-
-function NFLHistoryRecords({ year }: { year: string }) {
-  const stats = usePlayerStats();
-  const players = useMemo(
-    () =>
-      stats.data
-        .map((player) => {
-          const years = player.years.filter(
-            (season) => year === "all" || String(season.year) === year,
-          );
-          return {
-            ...player,
-            years,
-            total: years.reduce((sum, season) => sum + season.total, 0),
-          };
-        })
-        .filter((player) => player.years.length),
-    [stats.data, year],
-  );
-  const coverage = [
-    ...new Set(
-      players.flatMap((player) => player.years.map((season) => season.year)),
-    ),
-  ].sort((a, b) => a - b);
-  const totals: Report = {
-    title: `NFL player totals · ${year === "all" ? "All years" : year}`,
-    columns: ["Player", "Position", "Points", "Seasons", "Years"],
-    description: `NFL historical coverage ${coverage[0] ?? ""}–${coverage.at(-1) ?? ""}; league records below cover the saved league seasons.`,
-    rows: players
-      .map(
-        (p) =>
-          [
-            p.name,
-            p.position,
-            p.total,
-            p.years.length,
-            p.years.map((s) => s.year).join(", "),
-          ] as Cell[],
-      )
-      .sort((a, b) => Number(b[2]) - Number(a[2])),
-  };
-  const weeks: Report = {
-    title: `NFL weekly records · ${year === "all" ? "All years" : year}`,
-    columns: ["Year", "Week", "Player", "Position", "Points"],
-    rows: players
-      .flatMap((p) =>
-        p.years.flatMap((s) =>
-          s.scores.flatMap((score, week) =>
-            score === null
-              ? []
-              : [[s.year, week + 1, p.name, p.position, score] as Cell[]],
-          ),
-        ),
-      )
-      .sort((a, b) => Number(b[4]) - Number(a[4])),
-  };
-  return (
-    <>
-      <LoadStatus {...stats} />
-      <AggregateTable report={totals} />
-      <AggregateTable report={weeks} />
-    </>
   );
 }

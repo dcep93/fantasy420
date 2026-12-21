@@ -1,0 +1,53 @@
+.records {
+  max-width: 1050px;
+  padding: 0 1rem 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.records [role=group] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: .6rem 0;
+}
+.records [role=group] b { width: 12ch; }
+.records button, .records input {
+  font: inherit;
+  padding: .45rem .7rem;
+  border: 1px solid var(--night-border);
+  border-radius: .5rem;
+}
+.records button { cursor: pointer; }
+.records button[aria-pressed=true], .records [role=group] button:hover {
+  color: var(--night-link);
+  background: var(--night-surface-alt);
+  border-color: currentColor;
+}
+.records-coverage, .records-leader small { color: var(--night-text-muted); }
+.records-leader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1rem;
+  background: var(--night-surface-alt);
+  border-radius: .6rem;
+  font-size: 1.2rem;
+}
+.records-leader small { display: block; margin-bottom: .25rem; font-size: .85rem; }
+.records-leader > strong { color: var(--night-win); }
+.records h2 { font-size: 1.2rem; }
+.records section > p { font-size: .9rem; }
+.records input { max-width: 100%; box-sizing: border-box; }
+.records tbody tr:hover { background: var(--night-surface-alt); }
+.records th button { padding: 0; }
+@media (max-width: 720px) {
+  .records { padding: 0 .5rem 1rem; font-size: .875rem; }
+  .records [role=group] b { width: 100%; }
+  .records [role=group] button { padding: .45rem .5rem; }
+  .records-leader { font-size: 1rem; }
+  .records td { min-width: 0 !important; }
+  .records th, .records td { padding: .5rem .25rem !important; }
+  .records td:first-child { min-width: 10ch !important; }
+}

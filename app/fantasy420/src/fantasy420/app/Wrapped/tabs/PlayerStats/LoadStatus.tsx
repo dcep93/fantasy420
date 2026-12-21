@@ -6,7 +6,7 @@ export default function LoadStatus(props: ReturnType<typeof usePlayerStats>) {
       Loading player stats…
     </p>}
     {props.failedYears.length > 0 && <p role="alert">
-      Could not load {props.failedYears.slice().sort((a, b) => a - b).join(", ")}. Career totals are incomplete.{" "}
+      Could not load {props.failedYears.slice().sort((a, b) => a - b).join(", ")}. Player history is incomplete.{" "}
       <button onClick={props.retry} disabled={props.loading}>Retry</button>
     </p>}
   </>;

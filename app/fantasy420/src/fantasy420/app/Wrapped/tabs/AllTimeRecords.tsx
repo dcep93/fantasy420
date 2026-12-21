@@ -1,165 +1,130 @@
-import { bubbleStyle } from "..";
-import { WrappedType } from "../../FetchWrapped";
+import { useMemo, useState } from "react";
+import { currentYear, selectedYear } from "..";
 import allWrapped from "../allWrapped";
-import { usePlayerStats } from "./PlayerStats/usePlayerStats";
+import { ALL_YEARS } from "../scope";
+import { AggregateTable } from "./AllYears";
+import { buildHistory, Cell, report, round, Seasons } from "./allYearsData";
+import { aggregateReports } from "./allYearsReports";
 import LoadStatus from "./PlayerStats/LoadStatus";
+import type { PlayerStatsRecord } from "./PlayerStats/refreshSnapshot";
+import { usePlayerStats } from "./PlayerStats/usePlayerStats";
+import "./AllTimeRecords.css";
+
+const nflViews = { season: "Single season", week: "Single week", career: "Career" };
+type NFLView = keyof typeof nflViews;
+const leagueViews = ["Manager highs", "Manager lows", "Player weeks", "Player seasons"];
+
+export function nflRecords(players: PlayerStatsRecord[], year: string, view: NFLView) {
+  const rows: Cell[][] = [];
+  const coverage = new Set<number>();
+  for (const player of players) {
+    const years = player.years.filter(s => year === ALL_YEARS || String(s.year) === year);
+    if (!years.length) continue;
+    const { name, position } = player;
+    for (const season of years) {
+      coverage.add(season.year);
+      if (view === "season") {
+        rows.push([name, season.year, season.total, position]);
+      } else if (view === "week") {
+        season.scores.forEach((points, index) => {
+          if (points !== null) rows.push([name, season.year, points, position, index + 1]);
+        });
+      }
+    }
+    if (view === "career") {
+      rows.push([name, years.length, round(years.reduce((sum, s) => sum + s.total, 0)),
+        position, years.map(s => s.year).join(", ")]);
+    }
+  }
+  rows.sort((a, b) => Number(b[2]) - Number(a[2]));
+  const columns = ["Player", view === "career" ? "Seasons" : "Year", "Points", "Pos"];
+  if (view === "week") columns.push("Week");
+  if (view === "career") columns.push("Years");
+  const years = [...coverage].sort((a, b) => a - b);
+  return {
+    years,
+    table: report(
+      { season: "NFL single-season points", week: "NFL single-week points", career: "NFL career points" }[view],
+      columns, rows,
+    ),
+  };
+}
+
+function yearRange(years: number[]) {
+  if (!years.length) return "";
+  return years.length === 1 ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
+}
 
 export default function AllTimeRecords() {
+  const year = selectedYear;
+  const season = allWrapped[year];
+  const seasons = useMemo(() => year === ALL_YEARS ? allWrapped :
+    { [year]: season }, [season, year]);
+  return <RecordsView key={year} year={year} seasons={seasons} />;
+}
+
+export function RecordsView({ year, seasons }: { year: string; seasons: Seasons }) {
+  const [view, setView] = useState<NFLView | number>("season");
   const stats = usePlayerStats();
-  const playerStatsData = stats.data;
+  const nfl = useMemo(() => typeof view === "string"
+    ? nflRecords(stats.data, year, view) : undefined, [stats.data, year, view]);
+  const showLeague = typeof view === "number";
+  const league = useMemo(() => showLeague
+    ? aggregateReports(buildHistory(seasons), "AllTimeRecords") : [], [seasons, showLeague]);
+  const leagueYears = Object.keys(seasons).map(Number).sort((a, b) => a - b);
+  const table = typeof view === "number" ? league[view] : nfl?.table;
+  const first = table?.rows[0];
+  const inProgress = nfl?.years.includes(Number(currentYear)) &&
+    (seasons[currentYear]?.latestScoringPeriod ?? 0) < 18;
+  const failedYears = stats.failedYears.filter(y => year === ALL_YEARS || String(y) === year);
+
   return (
-    <div>
-      <LoadStatus {...stats} />
-      {Object.entries({
-        // interceptions: (year, wrapped) =>
-        //   Object.values(wrapped.nflTeams).flatMap((t) =>
-        //     Object.entries(t.nflGamesByScoringPeriod).map(([weekNum, obj]) => ({
-        //       year,
-        //       weekNum,
-        //       name: t.name,
-        //       value: (obj?.drives || []).filter(
-        //         (drive) => drive?.toLowerCase() === "interception"
-        //       ).length,
-        //     }))
-        //   ),
-        // fumbles: (year, wrapped) =>
-        //   Object.values(wrapped.nflTeams).flatMap((t) =>
-        //     Object.entries(t.nflGamesByScoringPeriod).map(([weekNum, obj]) => ({
-        //       year,
-        //       weekNum,
-        //       name: t.name,
-        //       value: (obj?.drives || []).filter(
-        //         (drive) => drive?.toLowerCase() === "fumble"
-        //       ).length,
-        //     }))
-        //   ),
-        manager_score: (year, wrapped) =>
-          Object.values(wrapped.ffTeams).flatMap((t) =>
-            Object.values(t.rosters)
-              .map(({ weekNum, starting }) => ({
-                year,
-                weekNum,
-                name: t.name,
-                value: starting
-                  .map(
-                    (playerId) =>
-                      wrapped.nflPlayers[playerId].scores[weekNum] || 0
-                  )
-                  .reduce((a, b) => a + b, 0),
-              }))
-              .filter(({ value }) => value !== 0)
-          ),
-        started_player_season_score: (year, wrapped) =>
-          Object.values(wrapped.nflPlayers)
-            .filter((p) =>
-              Object.values(wrapped.ffTeams)
-                .flatMap((t) =>
-                  Object.values(t.rosters).flatMap((r) => r.starting)
-                )
-                .includes(p.id)
-            )
-            .map((p) => ({
-              year,
-              weekNum: "0",
-              name: p.name,
-              value: p.scores["0"],
-            })),
-        player_week_score_recent: (year, wrapped) =>
-          Object.values(wrapped.nflPlayers)
-            .filter((p) => p.position !== "DST")
-            .flatMap((p) =>
-              Object.entries(p.scores)
-                .map(([weekNum, score]) => ({
-                  year,
-                  weekNum,
-                  name: p.name,
-                  value: score,
-                }))
-                .filter(({ weekNum }) => weekNum !== "0")
-            ),
-        dst_week_score: (year, wrapped) =>
-          Object.values(wrapped.nflPlayers)
-            .filter((p) => p.position === "DST")
-            .flatMap((p) =>
-              Object.entries(p.scores)
-                .map(([weekNum, score]) => ({
-                  year,
-                  weekNum,
-                  name: p.name,
-                  value: score,
-                }))
-                .filter(({ weekNum }) => weekNum !== "0")
-            ),
-      } as {
-        [recordName: string]: (
-          year: string,
-          wrapped: WrappedType
-        ) => { year: string; weekNum: string; name: string; value: number }[];
-      })
-        .map(([recordName, f]) => ({
-          recordName,
-          sorted: Object.entries(allWrapped)
-            .flatMap(([year, yearWrapped]) => f(year, yearWrapped))
-            .sort((a, b) => b.value - a.value)
-            .map((o, i) => ({ ...o, i })),
-        }))
-        .concat({
-          recordName: "player_week_score",
-          sorted: playerStatsData
-            .flatMap((p) =>
-              p.years.flatMap((y) =>
-                y.scores.map((s, w) => ({
-                  year: y.year.toString(),
-                  weekNum: (w + 1).toString(),
-                  name: p.name,
-                  value: s || 0,
-                }))
-              )
-            )
-            .sort((a, b) => b.value - a.value)
-            .map((o, i) => ({ ...o, i })),
-        })
-        .concat({
-          recordName: "player_season_score",
-          sorted: playerStatsData
-            .flatMap((p) => ({
-              year: `${p.years[0].year}-${p.years[p.years.length - 1].year}`,
-              weekNum: "0",
-              name: p.name,
-              value: p.total,
-            }))
-            .sort((a, b) => b.value - a.value)
-            .map((o, i) => ({ ...o, i })),
-        })
-        .map(({ recordName, sorted }) => (
-          <div key={recordName} style={bubbleStyle}>
-            <h1>{recordName}</h1>
-            <table>
-              <tbody>
-                {[sorted.slice(0, 20), [null], sorted.slice(-20)]
-                  .flatMap((s) => s)
-                  .map((o, i) => (
-                    <tr key={i}>
-                      {o === null ? (
-                        <td>----</td>
-                      ) : (
-                        <>
-                          <td>#{o.i + 1}</td>
-                          <td style={{ padding: "0 30px" }}>
-                            {o.year} w{o.weekNum}
-                          </td>
-                          <td style={{ padding: "0 30px" }}>
-                            {o.value.toFixed(2)}
-                          </td>
-                          <td>{o.name}</td>
-                        </>
-                      )}
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+    <div className="records">
+      <div role="group" aria-label="NFL history">
+        <b>NFL history</b>
+        {(Object.keys(nflViews) as NFLView[]).map(key =>
+          (key !== "career" || year === ALL_YEARS) && (
+            <button key={key} aria-pressed={view === key} onClick={() => setView(key)}>
+              {nflViews[key]}
+            </button>
+          )
+        )}
+      </div>
+      <div role="group" aria-label="Our league">
+        <b>Our league</b>
+        {leagueViews.map((label, i) => (
+          <button key={label} aria-pressed={view === i} onClick={() => setView(i)}>{label}</button>
         ))}
+      </div>
+      {nfl ? (
+        <>
+          <LoadStatus {...stats} failedYears={failedYears} />
+          {nfl.years.length > 0 && (
+            <p className="records-coverage">
+              NFL history · {yearRange(nfl.years)}
+              {year === ALL_YEARS && ` · ${nfl.years.length} seasons`}
+              {inProgress && ` · ${currentYear} in progress`}
+              <br />Regular season · Full PPR
+            </p>
+          )}
+          {first && view === "season" && (
+            <div className="records-leader">
+              <div>
+                <small>{stats.loading || failedYears.length ? "Highest loaded season" : "Single-season leader"}</small>
+                <strong>{first[0]} · {first[1]}</strong>
+              </div>
+              <strong>{Number(first[2]).toFixed(2)} pts</strong>
+            </div>
+          )}
+        </>
+      ) : (
+        <p className="records-coverage">
+          Our league · {yearRange(leagueYears)} · Completed fantasy weeks only
+        </p>
+      )}
+      {table && (!nfl || first || !stats.loading) && (
+        <AggregateTable key={view} report={table} />
+      )}
     </div>
   );
 }
