@@ -1,3 +1,4 @@
+import { gooseEggs } from "./gooseEggData";
 import { getCompositeForYear } from "../../Draft/yearComposite";
 import { completedWeeks, managerKey } from "../scope";
 import { getScoringAdjustments } from "./DeterminedByDiscreteScoring";
@@ -76,8 +77,26 @@ export function aggregateReports(
       report("Biggest blowouts", columns, [...rows].reverse().map(toRow)),
     ];
   }
-  if (tab === "GooseEggs")
+  if (tab === "GooseEggs") {
+    const starts = Object.values(seasons).flatMap(season =>
+      gooseEggs(season).flatMap(({ team, eggs }) =>
+        eggs.map(egg => ({ ...egg, team, year: season.year }))
+      )
+    ).sort((a, b) => Number(b.year) - Number(a.year) || b.week - a.week);
     return [
+      report(
+        "Goose egg matchups",
+        ["Year", "Week", "Player", "Points", "Result", "Margin", "Team", "Opponent", "Score", "Playoffs"],
+        starts.map(({ year, week, player, score, team, matchup }) => {
+          const { result, live, opponent, period } = matchup;
+          return [
+            year, week, player.name, score,
+            result ? result.outcome + (live ? " (live)" : "") : live ? "In progress" : "Unavailable",
+            result?.margin ?? "—", team.name, opponent ?? "—", result?.score ?? "—", period || "—",
+          ];
+        }),
+        "Each result is shown from the starting team’s perspective. Playoff scores combine both weeks.",
+      ),
       report(
         "Zero or negative starters",
         ["Manager", "Player", "Starts ≤ 0", "Points", "Year/weeks"],
@@ -95,6 +114,7 @@ export function aggregateReports(
           .sort((a, b) => Number(b[2]) - Number(a[2])),
       ),
     ];
+  }
   if (tab === "Negatives")
     return [
       report(

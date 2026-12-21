@@ -40,7 +40,9 @@ export default function AllYears({
   return (
     <div style={{ padding: "0 1rem 2rem", maxWidth: 1400, minWidth: 0 }}>
       <p>
-        Completed weeks across {Object.keys(seasons).sort().join(", ")}. Manager
+        {tab === "GooseEggs"
+          ? "Matchups include live scores. Player totals cover completed weeks only."
+          : `Completed weeks across ${Object.keys(seasons).sort().join(", ")}.`} Manager
         totals keep separate ownership eras when team IDs changed hands.
       </p>
       {tab === "WhatIf" && (

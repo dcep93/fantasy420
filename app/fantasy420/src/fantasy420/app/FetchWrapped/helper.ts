@@ -1,4 +1,5 @@
-import { FFTeamType, MatchupsType, NFLPlayerType, Ownership } from ".";
+import { readMatchupSchedule } from "./matchupSchedule";
+import { FFTeamType, NFLPlayerType, Ownership } from ".";
 import { readWeeklyProjections } from "./weeklyProjections";
 
 export default function helper(params: {
@@ -353,37 +354,13 @@ export default function helper(params: {
           fetchF(
             `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${currentYear}/segments/0/leagues/${leagueId}?view=mMatchupScore&view=mSettings`,
             {
-              maxAgeMs: 24 * 60 * 60 * 1000,
+              maxAgeMs: 5 * 60 * 1000,
             }
           )
             .then((resp) => JSON.parse(resp))
-            .then(
-              (resp: {
-                settings: {
-                  scheduleSettings: { matchupPeriodCount: number };
-                };
-                schedule: {
-                  matchupPeriodId: number;
-                  home: { teamId: number };
-                  away: { teamId: number };
-                }[];
-              }) =>
-                Array.from(
-                  new Array(resp.settings.scheduleSettings.matchupPeriodCount)
-                )
-                  .map((_, i) => i + 1)
-                  .map((matchupPeriodId) => ({
-                    key: matchupPeriodId.toString(),
-                    value: resp.schedule
-                      .filter((s) => s.matchupPeriodId === matchupPeriodId)
-                      .map((s) =>
-                        [s.home, s.away].map((t) => t?.teamId.toString())
-                      ),
-                  }))
-            )
-            .then((matchups) => fromEntries(matchups))
+            .then(readMatchupSchedule)
         )
-        .then((v) => ["ffMatchups", v]),
+        .then((v) => ["schedule", v]),
       // nflTeamsSource
       Promise.resolve()
         .then(() =>
@@ -429,7 +406,7 @@ export type HelperType = {
   year: string;
   nflPlayers: { [id: string]: NFLPlayerType };
   ffTeams: { [id: string]: FFTeamType };
-  ffMatchups: { [weekNum: string]: MatchupsType };
+  schedule: ReturnType<typeof readMatchupSchedule>;
   nflTeamsSource: {
     main: {
       settings: {

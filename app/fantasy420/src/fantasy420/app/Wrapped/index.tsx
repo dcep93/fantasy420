@@ -344,6 +344,7 @@ export const wrappedModules: { [key: string]: () => JSX.Element } = {
 };
 
 export const wrappedModuleLabels: Record<string, string> = {
+  GooseEggs: "Goose Eggs",
   Injuries: "Injury Luck",
   WaiverImpact: "Waiver Impact",
   ReachesAndSteals: "ReachesAndSteals",

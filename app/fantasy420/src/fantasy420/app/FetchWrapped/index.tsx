@@ -1,3 +1,4 @@
+import type { PlayoffRound } from "./matchupSchedule";
 import { useEffect, useState } from "react";
 import { printF } from "..";
 import { fetchExtension } from "../Draft/Extension";
@@ -82,6 +83,7 @@ export type WrappedType = {
     [id: string]: FFTeamType;
   };
   ffMatchups: { [weekNum: string]: MatchupsType };
+  ffPlayoffs?: PlayoffRound[];
   fantasyCalc?: {
     timestamp: number;
     history: FantasyCalcHistoryType;
@@ -143,7 +145,8 @@ export function getWrapped(providedYear: string): Promise<WrappedType> {
       // ffTeams
       Promise.resolve(h.ffTeams),
       // ffMatchups
-      Promise.resolve(h.ffMatchups),
+      Promise.resolve(h.schedule.ffMatchups),
+      Promise.resolve(h.schedule.ffPlayoffs),
       // nflTeams
       Promise.resolve(h.nflTeamsSource)
         .then(({ main, playerCards }) =>
@@ -440,6 +443,7 @@ export function getWrapped(providedYear: string): Promise<WrappedType> {
         nflPlayers,
         ffTeams,
         ffMatchups,
+        ffPlayoffs,
         nflTeams,
         fantasyCalc,
       ]) =>
@@ -450,6 +454,7 @@ export function getWrapped(providedYear: string): Promise<WrappedType> {
           nflPlayers,
           ffTeams,
           ffMatchups,
+          ffPlayoffs,
           nflTeams,
           fantasyCalc,
         } as WrappedType)

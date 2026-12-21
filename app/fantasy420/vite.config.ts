@@ -20,6 +20,7 @@ export default defineConfig({
       "src/fantasy420/app/FetchWrapped/weeklyProjections.test.ts",
       "src/fantasy420/app/Wrapped/index.test.ts",
       "src/fantasy420/app/Wrapped/tabs/allYears.test.tsx",
+      "src/fantasy420/app/Wrapped/tabs/GooseEggs.test.tsx",
       "src/fantasy420/app/Wrapped/tabs/Injuries.test.tsx",
       "src/fantasy420/app/Wrapped/tabs/managerWins.test.ts",
       "src/fantasy420/app/Wrapped/tabs/ManagerPlot.test.tsx",
